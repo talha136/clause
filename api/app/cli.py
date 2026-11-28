@@ -2,6 +2,7 @@ from app.services.agent import ClauseAgent
 
 
 def main():
+    thread_id = None
     clause_agent = ClauseAgent()
     try:
         while True:
@@ -9,7 +10,8 @@ def main():
             if not question:
                 continue
 
-            reply = clause_agent.ask(question)
+            reply = clause_agent.ask(question, thread_id)
+            thread_id = reply.thread_id
 
             print(f"AI: {reply.answer}")
             print(f"--- searched: {reply.searches}")
